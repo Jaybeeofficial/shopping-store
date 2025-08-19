@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ModernShop — Checkout</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="index.html">ModernShop</a>
+
+      <nav id="navLinks" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a class="active" href="checkout.html">Checkout</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="cartIcon" class="cart-icon" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7.2 14h9.9c.86 0 1.62-.55 1.89-1.37l2.45-7.34A1 1 0 0 0 20.5 4H6.3l-.4-2H2v2h2l2.6 10.01c.2.78.9 1.33 1.7 1.33Z"/></svg>
+          <span id="cartCount" class="badge">0</span>
+        </div>
+        <button id="menuBtn" class="menu-btn" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offcanvas Cart + Overlay -->
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" class="close-btn">&times;</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-msg">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
+      <a href="checkout.html" class="btn">Checkout</a>
+    </div>
+  </aside>
+  <div id="cartOverlay" class="cart-overlay"></div>
+
+  <main class="container">
+    <h1>Checkout</h1>
+    <div class="checkout-grid">
+      <form id="checkout-form" class="checkout-form">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="address" placeholder="Address" required>
+        <label for="card-element">Card Details</label>
+        <div id="card-element" class="stripe-input"></div>
+        <div id="card-errors" class="error-msg"></div>
+        <button class="btn" type="submit">Pay Now</button>
+      </form>
+
+      <aside class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="summaryItems" class="summary-items"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="summaryShipping">$10.00</span></div>
+        <div class="summary-row total"><span>Total</span><span id="summaryTotal">$0.00</span></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 ModernShop. All rights reserved.</p>
+  </footer>
+
+  <a class="wa-btn" href="https://wa.me/1234567890" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26"><path fill="#fff" d="M19.11 17.36c-.28-.14-1.62-.8-1.87-.89-.25-.1-.43-.14-.62.14-.18.28-.71.89-.87 1.07-.16.18-.32.2-.6.07-.28-.14-1.18-.44-2.25-1.41-.83-.74-1.39-1.65-1.56-1.93-.16-.28-.02-.43.12-.56.12-.12.28-.32.41-.48.14-.16.18-.28.28-.46.09-.18.05-.34-.02-.48-.07-.14-.62-1.49-.85-2.04-.22-.54-.45-.47-.62-.48-.16-.01-.34-.01-.52-.01-.18 0-.48.07-.73.34-.25.28-.96.94-.96 2.29s.98 2.66 1.11 2.84c.14.18 1.93 2.95 4.67 4.14.65.28 1.16.45 1.55.58.65.21 1.24.18 1.71.11.52-.08 1.62-.66 1.85-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/><path fill="#25d366" d="M27.64 4.36C24.7 1.42 20.69 0 16.5 0 7.39 0 0 7.39 0 16.5c0 2.9.76 5.73 2.2 8.22L.01 32l7.5-2.14c2.43 1.33 5.18 2.03 7.99 2.03 9.11 0 16.5-7.39 16.5-16.5.01-4.2-1.41-8.21-4.36-11.15zM16.5 29.3c-2.53 0-5-.67-7.17-1.94l-.51-.3-4.45 1.27 1.27-4.32-.33-.53C4 21.2 3.3 18.88 3.3 16.5 3.3 9.07 9.07 3.3 16.5 3.3c3.5 0 6.79 1.36 9.26 3.83 2.47 2.47 3.83 5.76 3.83 9.26 0 7.43-5.77 13.21-13.19 13.21z"/></svg>
+  </a>
+</body>
+</html>
